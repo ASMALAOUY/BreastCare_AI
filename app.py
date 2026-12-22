@@ -32,6 +32,9 @@ h1,h2,h3,[data-testid="stMetricValue"]{font-family:'Outfit',sans-serif!important
 [class*="st-key-action"] a p,[class*="st-key-action"] a span{color:#fff!important}
 .stButton button,.stDownloadButton button{border-radius:30px;font-weight:600}
 @media (prefers-reduced-motion:reduce){[class*="st-key-action"]{transition:none}}
+[data-testid="stSidebar"][aria-expanded="true"]{min-width:340px;max-width:340px}
+[data-testid="stSidebar"] a span,[data-testid="stSidebar"] a p{font-size:1.15rem}
+[data-testid="stSidebar"] a{padding:12px 16px}
 </style>""", unsafe_allow_html=True)
 
 MESURES = {"radius": "Rayon", "texture": "Texture", "perimeter": "Périmètre", "area": "Surface",
