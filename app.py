@@ -13,9 +13,25 @@ from src.rapport import creer_pdf
 
 st.set_page_config(page_title="BreastCare AI", page_icon="🎗️", layout="wide")
 st.markdown("""<style>
-[data-testid="stMetric"]{background:#fff;border:1px solid #f3c9d8;border-radius:14px;padding:14px}
-.hero{background:linear-gradient(120deg,#a61e4d,#e64980);color:#fff;border-radius:18px;padding:30px;margin-bottom:20px}
-.hero h1{color:#fff;margin:0;padding:0}.stButton button,.stDownloadButton button{border-radius:10px}
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap');
+h1,h2,h3,[data-testid="stMetricValue"]{font-family:'Outfit',sans-serif!important}
+[data-testid="stAppViewContainer"]{background:radial-gradient(circle at 90% 0%,#ffe0ec 0,transparent 38%),#fffafb}
+[data-testid="stSidebar"]{background:#3b0d2c}
+[data-testid="stSidebar"] a span,[data-testid="stSidebar"] a p{color:#ffeaf2!important}
+[data-testid="stSidebar"] a{border-radius:12px;padding:8px 12px}
+[data-testid="stSidebar"] a:hover,[data-testid="stSidebar"] a[aria-current="page"]{background:#a61e4d!important}
+[data-testid="stSidebar"] [data-testid="stAlert"] p{color:#ffd8a8}
+[data-testid="stMetric"]{background:#fff;border-radius:20px;padding:20px 24px;border-left:6px solid #e64980;box-shadow:0 10px 30px #a61e4d1a}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:48px 40px;margin-bottom:24px;background:linear-gradient(115deg,#3b0d2c,#a61e4d 60%,#f06595)}
+.hero::after{content:"";position:absolute;right:-30px;top:-50px;width:340px;height:300px;background:radial-gradient(circle at 30% 35%,#fff6 0 18px,#ffffff24 19px 70px,transparent 71px),radial-gradient(circle at 70% 55%,#fff5 0 26px,#ffffff1f 27px 95px,transparent 96px),radial-gradient(circle at 35% 80%,#fff5 0 10px,#ffffff24 11px 42px,transparent 43px)}
+.hero h1{color:#fff;margin:0;padding:0 0 8px;font-size:3rem;font-weight:800}
+.hero div{font-size:1.1rem;max-width:640px}
+[class*="st-key-action"]{background:#fff;border:1px solid #f7c6d9;border-radius:22px;padding:24px;transition:transform .2s,box-shadow .2s}
+[class*="st-key-action"]:hover{transform:translateY(-4px);box-shadow:0 16px 34px #a61e4d2e}
+[class*="st-key-action"] a{background:#a61e4d;border-radius:30px;padding:8px 18px;justify-content:center}
+[class*="st-key-action"] a p,[class*="st-key-action"] a span{color:#fff!important}
+.stButton button,.stDownloadButton button{border-radius:30px;font-weight:600}
+@media (prefers-reduced-motion:reduce){[class*="st-key-action"]{transition:none}}
 </style>""", unsafe_allow_html=True)
 
 MESURES = {"radius": "Rayon", "texture": "Texture", "perimeter": "Périmètre", "area": "Surface",
@@ -62,9 +78,15 @@ def accueil():
     a.metric("Cas étudiés", len(train) + len(test))
     b.metric("Variables", len(colonnes))
     c.metric("Recall sur le test", f"{recall_score(test['diagnosis'], classer(test[colonnes])):.1%}")
-    st.subheader("Commencer")
-    for page, texte, icone in [(1, "Saisir un cas", "✍️"), (2, "Mes cas", "🗂️"), (3, "Importer un fichier CSV", "📁")]:
-        st.page_link(PAGES[page], label=texte, icon=icone)
+    st.subheader("Que voulez-vous faire ?")
+    actions = [(1, "Saisir un cas", "✍️", "Entrez les 30 mesures et obtenez la prédiction avec son explication."),
+               (2, "Mes cas", "🗂️", "Retrouvez, modifiez et exportez les cas enregistrés."),
+               (3, "Importer un fichier CSV", "📁", "Analysez plusieurs cas en une seule fois.")]
+    for colonne, (page, texte, icone, detail) in zip(st.columns(3), actions):
+        with colonne, st.container(key=f"action_{page}"):
+            st.markdown(f"### {icone} {texte}")
+            st.write(detail)
+            st.page_link(PAGES[page], label="Ouvrir")
 
 def saisie():
     entete("✍️ Saisir un cas", "Écrivez vos 30 mesures dans le tableau, ou partez d'un exemple.")
