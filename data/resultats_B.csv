@@ -1,0 +1,4 @@
+modele,accuracy,precision,recall,f1,roc_auc,f2
+Arbre de decision,0.9363,0.9303,0.9,0.9127,0.9544,0.9046
+Random Forest,0.967,0.9645,0.9471,0.9553,0.9882,0.9502
+Gradient Boosting,0.9736,0.9706,0.9588,0.9645,0.9932,0.9611

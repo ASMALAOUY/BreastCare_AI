@@ -1,0 +1,8 @@
+modele,f2,ecart_type
+SVM,0.9657,0.0213
+MLP (réseau de neurones),0.9621,0.024
+Gradient Boosting,0.9611,0.0122
+Regression logistique,0.9572,0.0311
+Random Forest,0.9502,0.0341
+KNN,0.9462,0.0335
+Arbre de decision,0.9046,0.0464

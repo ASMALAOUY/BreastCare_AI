@@ -1,0 +1,9 @@
+streamlit>=1.50
+scikit-learn==1.7.2
+pandas
+joblib
+shap
+matplotlib
+tabulate
+fpdf2
+seaborn
