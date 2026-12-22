@@ -20,7 +20,7 @@ h1,h2,h3,[data-testid="stMetricValue"]{font-family:'Outfit',sans-serif!important
 [data-testid="stSidebar"] a span,[data-testid="stSidebar"] a p{color:#ffeaf2!important}
 [data-testid="stSidebar"] a{border-radius:12px;padding:8px 12px}
 [data-testid="stSidebar"] a:hover,[data-testid="stSidebar"] a[aria-current="page"]{background:#a61e4d!important}
-[data-testid="stSidebar"] [data-testid="stAlert"] p{color:#ffd8a8}
+[data-testid="stSidebar"] [data-testid="stAlert"] p{color:#4a1d00!important;font-weight:600}
 [data-testid="stMetric"]{background:#fff;border-radius:20px;padding:20px 24px;border-left:6px solid #e64980;box-shadow:0 10px 30px #a61e4d1a}
 .hero{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:48px 40px;margin-bottom:24px;background:linear-gradient(115deg,#3b0d2c,#a61e4d 60%,#f06595)}
 .hero::after{content:"";position:absolute;right:-30px;top:-50px;width:340px;height:300px;background:radial-gradient(circle at 30% 35%,#fff6 0 18px,#ffffff24 19px 70px,transparent 71px),radial-gradient(circle at 70% 55%,#fff5 0 26px,#ffffff1f 27px 95px,transparent 96px),radial-gradient(circle at 35% 80%,#fff5 0 10px,#ffffff24 11px 42px,transparent 43px)}
