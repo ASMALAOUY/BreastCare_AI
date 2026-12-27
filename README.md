@@ -13,14 +13,7 @@ Classification académique de tumeurs mammaires (bénignes ou malignes) à parti
 - [Structure du projet](#structure-du-projet)
 - [Confidentialité et limites](#confidentialité-et-limites)
 
-## Équipe et contributions
 
-Répartition établie d'après l'historique Git de la branche `main` (16 au 22 décembre 2026).
-
-| Membre | Rôle principal | Apports poussés |
-|---|---|---|
-| **ASMALAOUY** | Science des données, modélisation, chatbot | Base du projet et première application |
-| **fatimaezzahraSahmad** (`fe045001-netizen`) | Application, structuration, tests | Version Streamlit modulaire et documentation |
 
 ## demonstration
 
