@@ -22,6 +22,10 @@ Répartition établie d'après l'historique Git de la branche `main` (16 au 22 d
 | **ASMALAOUY** | Science des données, modélisation, chatbot | Base du projet et première application |
 | **fatimaezzahraSahmad** (`fe045001-netizen`) | Application, structuration, tests | Version Streamlit modulaire et documentation |
 
+## demonstration
+
+https://github.com/user-attachments/assets/7e8a8de2-ea6d-40d3-8da8-5726fe5ed070
+
 
 
 ## Fonctionnalités
